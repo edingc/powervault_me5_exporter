@@ -1,7 +1,7 @@
 # build stage
-FROM golang:1.25.7-alpine3.23 AS builder
+FROM golang:1.26-alpine AS builder
 
-ARG VERSION=v1.0.0
+ARG VERSION=v2.0.3
 ARG BRANCH=unknown
 ARG COMMIT=unknown
 ARG BUILD_DATE=unknown
@@ -23,7 +23,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build \
     ./cmd/powervault_me5_exporter
 
 # final stage 
-FROM alpine:3.23
+FROM alpine:3.25
 
 RUN apk --no-cache add ca-certificates gcompat && \
     addgroup -S prometheus && \
